@@ -1,0 +1,30 @@
+name = "immo-ai-saas"
+main = "src/worker.ts"
+compatibility_date = "2023-11-15"
+
+[env.production]
+name = "immo-ai-saas-prod"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "immo-ai-db"
+database_id = "c87fcbe3-bf35-4664-bfee-df60ca102cc2"
+
+[vars]
+ENVIRONMENT = "development"
+
+# Secrets à définir via: wrangler secret put SECRET_NAME (pour production)
+# Ou via .dev.vars pour le développement local
+# JWT_SECRET
+# OPENAI_API_KEY
+# STRIPE_SECRET_KEY
+# STRIPE_WEBHOOK_SECRET
+# GOOGLE_CLIENT_ID
+# GOOGLE_CLIENT_SECRET
+# TELEGRAM_BOT_TOKEN
+# WHATSAPP_ACCESS_TOKEN
+# FACEBOOK_APP_SECRET
+# LINE_CHANNEL_SECRET
+# LINE_CHANNEL_ACCESS_TOKEN
+# WECHAT_APP_ID
+# WECHAT_APP_SECRET

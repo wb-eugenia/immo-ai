@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 17, 24, 39; /* gray-900 */
+  --background-start-rgb: 249, 250, 251; /* gray-50 */
+  --background-end-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-end-rgb));
+  font-family: "Raleway", sans-serif;
+}
+
+/* Force le texte en noir/gris pour tous les éléments */
+* {
+  color: inherit;
+}
+
+/* S'assure que les inputs ont du texte visible */
+input, textarea, select {
+  color: rgb(17, 24, 39) !important; /* gray-900 */
+  background-color: white !important;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animated Button Styles - Static Border */
+.animated-button {
+  position: relative;
+  display: inline-block;
+  padding: 25px 30px;
+  color: #03e9f4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: 0.5s;
+  letter-spacing: 4px;
+  overflow: hidden;
+  font-weight: bold;
+  border: 2px solid transparent;
+}
+
+.animated-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #03e9f4;
+}
+
+.animated-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: #03e9f4;
+}
+
+.animated-button span.border-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: #03e9f4;
+}
+
+.animated-button span.border-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: #03e9f4;
+}
+
+.animated-button:hover {
+  background: #03e9f4;
+  color: #050801;
+  box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4, 0 0 200px #03e9f4;
+}
+
+.animated-button.amber {
+  color: #fbbf24;
+}
+
+.animated-button.amber::before,
+.animated-button.amber::after,
+.animated-button.amber span.border-left,
+.animated-button.amber span.border-right {
+  background: #fbbf24;
+}
+
+.animated-button.amber:hover {
+  background: #fbbf24;
+  color: #050801;
+  box-shadow: 0 0 5px #fbbf24, 0 0 25px #fbbf24, 0 0 50px #fbbf24, 0 0 200px #fbbf24;
+}
+
+.animated-button.blue {
+  color: #60a5fa;
+}
+
+.animated-button.blue::before,
+.animated-button.blue::after,
+.animated-button.blue span.border-left,
+.animated-button.blue span.border-right {
+  background: #60a5fa;
+}
+
+.animated-button.blue:hover {
+  background: #60a5fa;
+  color: #050801;
+  box-shadow: 0 0 5px #60a5fa, 0 0 25px #60a5fa, 0 0 50px #60a5fa, 0 0 200px #60a5fa;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+

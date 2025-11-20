@@ -1,0 +1,28 @@
+# Variables d'environnement pour le développement local
+# Copiez ce fichier en .dev.vars et remplissez avec vos vraies valeurs
+
+# Secret JWT (générez une clé aléatoire sécurisée)
+JWT_SECRET=your-local-jwt-secret-key-change-this-in-production
+
+# OpenAI API Key
+OPENAI_API_KEY=sk-your-openai-api-key-here
+
+# Stripe (utilisez les clés de test)
+STRIPE_SECRET_KEY=sk_test_your-stripe-secret-key
+STRIPE_WEBHOOK_SECRET=whsec_your-webhook-secret
+
+# Google OAuth
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# Clé de chiffrement (générez une clé aléatoire)
+ENCRYPTION_KEY=your-encryption-key-here
+
+# Optionnel - Tokens pour les canaux de messagerie (pour tester)
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token
+WHATSAPP_ACCESS_TOKEN=your-whatsapp-access-token
+FACEBOOK_APP_SECRET=your-facebook-app-secret
+LINE_CHANNEL_SECRET=your-line-channel-secret
+LINE_CHANNEL_ACCESS_TOKEN=your-line-channel-access-token
+WECHAT_APP_ID=your-wechat-app-id
+WECHAT_APP_SECRET=your-wechat-app-secret
