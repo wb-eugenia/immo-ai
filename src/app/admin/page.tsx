@@ -62,7 +62,7 @@ export default function AdminPage() {
 
   const fetchAdminData = async () => {
     setLoadingData(true)
-    setHasError(false)
+    let errorOccurred = false
     try {
       const headers = {
         'X-Admin-Password': '1234',
@@ -72,51 +72,74 @@ export default function AdminPage() {
       const apiBaseUrl = webhookBaseUrl || getApiUrl()
 
       // Récupère les statistiques globales
-      const statsResponse = await fetch(`${apiBaseUrl}/api/admin/stats`, { headers })
-      if (statsResponse.ok) {
-        const statsData = await statsResponse.json()
-        setStats(statsData)
-      } else {
-        console.error('Failed to fetch stats:', statsResponse.status, statsResponse.statusText)
-        setHasError(true)
+      try {
+        const statsResponse = await fetch(`${apiBaseUrl}/api/admin/stats`, { headers })
+        if (statsResponse.ok) {
+          const statsData = await statsResponse.json()
+          setStats(statsData)
+        } else {
+          console.error('Failed to fetch stats:', statsResponse.status, statsResponse.statusText)
+          errorOccurred = true
+        }
+      } catch (error) {
+        console.error('Error fetching stats:', error)
+        errorOccurred = true
       }
 
       // Récupère toutes les organisations
-      const orgsResponse = await fetch(`${apiBaseUrl}/api/admin/organizations`, { headers })
-      if (orgsResponse.ok) {
-        const orgsData = await orgsResponse.json() as any[]
-        setOrganizations(orgsData)
-      } else {
-        console.error('Failed to fetch organizations:', orgsResponse.status, orgsResponse.statusText)
-        setHasError(true)
+      try {
+        const orgsResponse = await fetch(`${apiBaseUrl}/api/admin/organizations`, { headers })
+        if (orgsResponse.ok) {
+          const orgsData = await orgsResponse.json() as any[]
+          setOrganizations(orgsData)
+        } else {
+          console.error('Failed to fetch organizations:', orgsResponse.status, orgsResponse.statusText)
+          errorOccurred = true
+        }
+      } catch (error) {
+        console.error('Error fetching organizations:', error)
+        errorOccurred = true
       }
 
       // Récupère tous les utilisateurs
-      const usersResponse = await fetch(`${apiBaseUrl}/api/admin/users`, { headers })
-      if (usersResponse.ok) {
-        const usersData = await usersResponse.json() as any[]
-        setUsers(usersData)
-      } else {
-        console.error('Failed to fetch users:', usersResponse.status, usersResponse.statusText)
-        setHasError(true)
+      try {
+        const usersResponse = await fetch(`${apiBaseUrl}/api/admin/users`, { headers })
+        if (usersResponse.ok) {
+          const usersData = await usersResponse.json() as any[]
+          setUsers(usersData)
+        } else {
+          console.error('Failed to fetch users:', usersResponse.status, usersResponse.statusText)
+          errorOccurred = true
+        }
+      } catch (error) {
+        console.error('Error fetching users:', error)
+        errorOccurred = true
       }
 
       // Récupère les webhooks n8n
-      const n8nResponse = await fetch(`${apiBaseUrl}/api/admin/n8n-webhooks`, { headers })
-      if (n8nResponse.ok) {
-        const n8nData = await n8nResponse.json() as any[]
-        const webhooksMap: Record<string, { url: string; active: boolean }> = {}
-        n8nData.forEach((wh: any) => {
-          webhooksMap[wh.service_type] = {
-            url: wh.webhook_url || '',
-            active: wh.is_active === 1,
-          }
-        })
-        setN8nWebhooks(webhooksMap)
-      } else {
-        console.error('Failed to fetch n8n webhooks:', n8nResponse.status, n8nResponse.statusText)
-        setHasError(true)
+      try {
+        const n8nResponse = await fetch(`${apiBaseUrl}/api/admin/n8n-webhooks`, { headers })
+        if (n8nResponse.ok) {
+          const n8nData = await n8nResponse.json() as any[]
+          const webhooksMap: Record<string, { url: string; active: boolean }> = {}
+          n8nData.forEach((wh: any) => {
+            webhooksMap[wh.service_type] = {
+              url: wh.webhook_url || '',
+              active: wh.is_active === 1,
+            }
+          })
+          setN8nWebhooks(webhooksMap)
+        } else {
+          console.error('Failed to fetch n8n webhooks:', n8nResponse.status, n8nResponse.statusText)
+          errorOccurred = true
+        }
+      } catch (error) {
+        console.error('Error fetching n8n webhooks:', error)
+        errorOccurred = true
       }
+
+      // Met à jour l'état d'erreur seulement à la fin
+      setHasError(errorOccurred)
     } catch (error) {
       console.error('Error fetching admin data:', error)
       setHasError(true)
