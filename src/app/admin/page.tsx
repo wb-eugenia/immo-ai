@@ -62,6 +62,7 @@ export default function AdminPage() {
 
   const fetchAdminData = async () => {
     setLoadingData(true)
+    setHasError(false) // Réinitialise l'état d'erreur au début
     let errorOccurred = false
     try {
       const headers = {
@@ -140,6 +141,12 @@ export default function AdminPage() {
 
       // Met à jour l'état d'erreur seulement à la fin
       setHasError(errorOccurred)
+      // Log pour débogage
+      if (errorOccurred) {
+        console.log('Erreurs détectées lors du chargement des données admin')
+      } else {
+        console.log('Toutes les requêtes admin ont réussi')
+      }
     } catch (error) {
       console.error('Error fetching admin data:', error)
       setHasError(true)
