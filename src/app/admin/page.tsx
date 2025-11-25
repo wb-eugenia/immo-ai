@@ -24,6 +24,7 @@ export default function AdminPage() {
   })
   const [savingN8n, setSavingN8n] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const [errorDetails, setErrorDetails] = useState<string[]>([])
 
   useEffect(() => {
     // Vérifie si l'admin est déjà authentifié
@@ -63,6 +64,7 @@ export default function AdminPage() {
   const fetchAdminData = async () => {
     setLoadingData(true)
     setHasError(false) // Réinitialise l'état d'erreur au début
+    const currentErrors: string[] = []
     let errorOccurred = false
     try {
       const headers = {
@@ -79,12 +81,15 @@ export default function AdminPage() {
           const statsData = await statsResponse.json()
           setStats(statsData)
         } else {
+          const message = `Stats: ${statsResponse.status} ${statsResponse.statusText}`
           console.error('Failed to fetch stats:', statsResponse.status, statsResponse.statusText)
           errorOccurred = true
+          currentErrors.push(message)
         }
       } catch (error) {
         console.error('Error fetching stats:', error)
         errorOccurred = true
+        currentErrors.push(`Stats: ${(error as Error).message || 'Erreur inconnue'}`)
       }
 
       // Récupère toutes les organisations
@@ -94,12 +99,15 @@ export default function AdminPage() {
           const orgsData = await orgsResponse.json() as any[]
           setOrganizations(orgsData)
         } else {
+          const message = `Organisations: ${orgsResponse.status} ${orgsResponse.statusText}`
           console.error('Failed to fetch organizations:', orgsResponse.status, orgsResponse.statusText)
           errorOccurred = true
+          currentErrors.push(message)
         }
       } catch (error) {
         console.error('Error fetching organizations:', error)
         errorOccurred = true
+        currentErrors.push(`Organisations: ${(error as Error).message || 'Erreur inconnue'}`)
       }
 
       // Récupère tous les utilisateurs
@@ -109,12 +117,15 @@ export default function AdminPage() {
           const usersData = await usersResponse.json() as any[]
           setUsers(usersData)
         } else {
+          const message = `Utilisateurs: ${usersResponse.status} ${usersResponse.statusText}`
           console.error('Failed to fetch users:', usersResponse.status, usersResponse.statusText)
           errorOccurred = true
+          currentErrors.push(message)
         }
       } catch (error) {
         console.error('Error fetching users:', error)
         errorOccurred = true
+        currentErrors.push(`Utilisateurs: ${(error as Error).message || 'Erreur inconnue'}`)
       }
 
       // Récupère les webhooks n8n
@@ -131,25 +142,30 @@ export default function AdminPage() {
           })
           setN8nWebhooks(webhooksMap)
         } else {
+          const message = `n8n webhooks: ${n8nResponse.status} ${n8nResponse.statusText}`
           console.error('Failed to fetch n8n webhooks:', n8nResponse.status, n8nResponse.statusText)
           errorOccurred = true
+          currentErrors.push(message)
         }
       } catch (error) {
         console.error('Error fetching n8n webhooks:', error)
         errorOccurred = true
+        currentErrors.push(`n8n webhooks: ${(error as Error).message || 'Erreur inconnue'}`)
       }
 
       // Met à jour l'état d'erreur seulement à la fin
       setHasError(errorOccurred)
+      setErrorDetails(currentErrors)
       // Log pour débogage
       if (errorOccurred) {
-        console.log('Erreurs détectées lors du chargement des données admin')
+        console.log('Erreurs détectées lors du chargement des données admin:', currentErrors)
       } else {
         console.log('Toutes les requêtes admin ont réussi')
       }
     } catch (error) {
       console.error('Error fetching admin data:', error)
       setHasError(true)
+      setErrorDetails([error instanceof Error ? error.message : 'Erreur inconnue'])
       const apiBaseUrl = webhookBaseUrl || getApiUrl()
       if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
         alert(`Erreur de connexion au serveur.\n\nAssurez-vous que le Worker est en cours d'exécution sur:\n${apiBaseUrl}\n\nEn développement local, exécutez:\nnpm run dev:worker`)
@@ -299,14 +315,42 @@ export default function AdminPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Message d'aide si erreur de connexion */}
         {!loadingData && hasError && (
-          <div className="mb-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+          <div className="mb-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4 space-y-2">
             <p className="text-sm text-yellow-800">
               <strong>⚠️ Worker non accessible</strong>
             </p>
-            <p className="text-sm text-yellow-700 mt-1">
+            <p className="text-sm text-yellow-700">
               URL actuelle: <code className="bg-yellow-100 px-1 rounded">{webhookBaseUrl || getApiUrl()}</code>
             </p>
-            <p className="text-sm text-yellow-700 mt-2">
+            {errorDetails.length > 0 && (
+              <div className="text-sm text-yellow-700">
+                <p>Erreurs détectées :</p>
+                <ul className="list-disc list-inside">
+                  {errorDetails.map((err, idx) => (
+                    <li key={idx}>{err}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p className="text-xs text-yellow-600">Ouvrez la console du navigateur (F12) pour plus de détails.</p>
+            <div className="flex gap-2">
+              <button
+                onClick={fetchAdminData}
+                className="px-3 py-1 text-sm bg-yellow-200 text-yellow-900 rounded hover:bg-yellow-300"
+              >
+                Réessayer
+              </button>
+              <button
+                onClick={() => {
+                  localStorage.removeItem('admin_authenticated')
+                  setIsAuthenticated(false)
+                }}
+                className="px-3 py-1 text-sm bg-white border border-yellow-300 rounded hover:bg-yellow-100"
+              >
+                Se reconnecter
+              </button>
+            </div>
+            <p className="text-sm text-yellow-700">
               En développement local, démarrez le Worker avec: <code className="bg-yellow-100 px-1 rounded">npm run dev:worker</code>
             </p>
           </div>
